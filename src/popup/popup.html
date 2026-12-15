@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FBaresih</title>
+  <link rel="stylesheet" href="../styles/ui.css" />
+</head>
+<body class="popup">
+  <header class="topbar">
+    <div>
+      <h1>FBaresih</h1>
+      <p>Post Cleaner for Facebook</p>
+    </div>
+    <span class="badge" id="popup-mode-badge">DRY RUN</span>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <strong>Current Tab</strong>
+        <span class="badge" id="popup-page-badge">Checking...</span>
+      </div>
+      <div class="notice hidden" id="popup-warning"></div>
+      <div class="grid-3 hidden" id="popup-stats">
+        <div class="stat">
+          <div class="stat-val" id="stat-cleaned">0</div>
+          <div class="stat-lbl" id="stat-cleaned-lbl">Matched</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-skipped">0</div>
+          <div class="stat-lbl">Skipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val" id="stat-errors">0</div>
+          <div class="stat-lbl">Errors</div>
+        </div>
+      </div>
+      <div class="row hidden" id="popup-fb-controls">
+        <button type="button" class="btn full" id="btn-toggle-hud">Toggle Floating Panel</button>
+      </div>
+      <div class="row hidden" id="popup-run-controls">
+        <button type="button" class="btn secondary full" id="btn-pause">Pause</button>
+        <button type="button" class="btn danger full" id="btn-stop">Stop</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Quick Navigation (Recommended Order)</h2>
+      <button type="button" class="btn full" id="nav-activity-posts">
+        1. Activity Log — Manage Posts (Fast Bulk)
+      </button>
+      <button type="button" class="btn secondary full" id="nav-profile">
+        2. My Profile — Posts Timeline Sweep
+      </button>
+      <div class="grid-2">
+        <button type="button" class="btn secondary" id="nav-tagged">Tagged Posts</button>
+        <button type="button" class="btn secondary" id="nav-trash">Trash / Bin</button>
+      </div>
+    </section>
+
+    <div class="row">
+      <button type="button" class="btn secondary full" id="btn-options">
+        Settings &amp; Audit Log
+      </button>
+    </div>
+  </main>
+
+  <script src="../shared/labels.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/page-detector.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
