@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>FBaresih — Settings &amp; Audit Log</title>
+  <link rel="stylesheet" href="../styles/ui.css" />
+</head>
+<body class="options">
+  <header class="topbar">
+    <div>
+      <h1>FBaresih — Settings &amp; Audit Log</h1>
+      <p>Configure cleanup strategy, EN/ID matching, pacing, safety guards, and export logs.</p>
+    </div>
+    <button type="button" class="btn secondary" id="btn-reset">Reset Defaults</button>
+  </header>
+
+  <form id="settings-form" style="display:flex;flex-direction:column;gap:16px;">
+    <section class="card">
+      <h2>Cleanup Strategy &amp; Safety</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="strategy">Default Cleanup Action</label>
+          <select id="strategy">
+            <option value="trash_delete">Move to Trash / Delete (+ Hide/Untag fallback)</option>
+            <option value="archive">Move to Archive (+ Hide/Untag fallback)</option>
+            <option value="hide_untag">Hide from Profile / Remove Tag only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="language">Facebook UI Language Pack</label>
+          <select id="language">
+            <option value="auto">Auto (English + Bahasa Indonesia)</option>
+            <option value="en">English only</option>
+            <option value="id">Bahasa Indonesia only</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="dryRun" />
+        <span>
+          <strong>Dry Run Mode by default</strong><br />
+          <span class="hint">Inspects matching posts without clicking delete/hide/confirm buttons.</span>
+        </span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="dryRunInspectMenus" />
+        <span>
+          <strong>Inspect post menus during Dry Run</strong><br />
+          <span class="hint">Opens each post's "..." menu to verify the exact action label, then closes it with Escape.</span>
+        </span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="fallbackToArchive" />
+        <span>
+          <strong>Fall back to Archive in Trash/Delete mode</strong><br />
+          <span class="hint">If Trash, Delete, Hide, and Remove Tag are all unavailable on a post, move it to Archive.</span>
+        </span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="skipPinned" />
+        <span>
+          <strong>Skip Pinned Posts</strong><br />
+          <span class="hint">Keep posts marked as Pinned / Postingan disematkan.</span>
+        </span>
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="allowForeignProfileOverride" />
+        <span>
+          <strong>Allow running on unverified profile URLs (Advanced)</strong><br />
+          <span class="hint">Only enable if Facebook renamed "Edit profile" and auto-verification does not recognize your own profile.</span>
+        </span>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2>Pacing &amp; Anti-Rate-Limit Limits</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="minDelayMs">Min Delay (ms)</label>
+          <input type="number" id="minDelayMs" min="300" max="30000" step="100" />
+        </div>
+        <div class="field">
+          <label for="maxDelayMs">Max Delay (ms)</label>
+          <input type="number" id="maxDelayMs" min="300" max="60000" step="100" />
+        </div>
+        <div class="field">
+          <label for="batchSize">Bulk Batch Size (1–50)</label>
+          <input type="number" id="batchSize" min="1" max="50" step="1" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="cooldownEvery">Cooldown Every N Actions</label>
+          <input type="number" id="cooldownEvery" min="0" max="500" step="1" />
+          <span class="hint">0 disables periodic cooldown.</span>
+        </div>
+        <div class="field">
+          <label for="cooldownSeconds">Cooldown Duration (sec)</label>
+          <input type="number" id="cooldownSeconds" min="1" max="300" step="1" />
+        </div>
+        <div class="field">
+          <label for="maxActions">Max Actions Per Run</label>
+          <input type="number" id="maxActions" min="0" max="100000" step="1" />
+          <span class="hint">0 = unlimited until page is clean.</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="maxEmptyScrolls">Stop After Empty Scrolls</label>
+          <input type="number" id="maxEmptyScrolls" min="1" max="50" step="1" />
+        </div>
+        <div class="field">
+          <label for="maxConsecutiveErrors">Auto-Pause After Consecutive Errors</label>
+          <input type="number" id="maxConsecutiveErrors" min="1" max="50" step="1" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Filters &amp; Custom Label Overrides</h2>
+      <div class="field">
+        <label for="excludeKeywords">Exclude Posts Containing Keywords (comma or newline separated)</label>
+        <textarea id="excludeKeywords" placeholder="e.g. graduation, wedding, keep"></textarea>
+        <span class="hint">Leave empty to clean all posts.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="customTrash">Extra Trash Labels</label>
+          <input type="text" id="customTrash" placeholder="comma-separated phrases" />
+        </div>
+        <div class="field">
+          <label for="customDelete">Extra Delete Labels</label>
+          <input type="text" id="customDelete" placeholder="comma-separated phrases" />
+        </div>
+        <div class="field">
+          <label for="customHide">Extra Hide Labels</label>
+          <input type="text" id="customHide" placeholder="comma-separated phrases" />
+        </div>
+        <div class="field">
+          <label for="customUntag">Extra Remove Tag Labels</label>
+          <input type="text" id="customUntag" placeholder="comma-separated phrases" />
+        </div>
+        <div class="field">
+          <label for="customArchive">Extra Archive Labels</label>
+          <input type="text" id="customArchive" placeholder="comma-separated phrases" />
+        </div>
+        <div class="field">
+          <label for="customConfirm">Extra Confirm Button Labels</label>
+          <input type="text" id="customConfirm" placeholder="comma-separated phrases" />
+        </div>
+      </div>
+
+      <div class="row">
+        <span class="hint">All settings are saved locally in Chrome storage.</span>
+        <button type="submit" class="btn" id="btn-save">Save Settings</button>
+      </div>
+    </section>
+  </form>
+
+  <section class="card" style="margin-top:16px;">
+    <div class="row">
+      <div class="row">
+        <h2>Kept / Excluded Wall Posts</h2>
+        <span class="badge ok" id="kept-count-badge">0 kept</span>
+      </div>
+      <button type="button" class="btn secondary" id="btn-clear-kept">Clear All Kept</button>
+    </div>
+    <p class="hint" style="margin:0;">Posts marked "Keep" during Dry Run are skipped automatically during Live Cleanup.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Saved</th>
+            <th>Post Snippet</th>
+            <th>Key</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="kept-tbody">
+          <tr><td colspan="4">No excluded posts yet. Mark posts with "Keep" during Dry Run.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <div class="row">
+      <h2>Local Audit Log</h2>
+      <div class="row">
+        <button type="button" class="btn secondary" id="btn-export-json">Export JSON</button>
+        <button type="button" class="btn secondary" id="btn-export-csv">Export CSV</button>
+        <button type="button" class="btn danger" id="btn-clear-logs">Reset Logs</button>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat">
+        <div class="stat-val" id="log-stat-cleaned">0</div>
+        <div class="stat-lbl">Total Cleaned</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="log-stat-dry">0</div>
+        <div class="stat-lbl">Dry Run Matched</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="log-stat-skipped">0</div>
+        <div class="stat-lbl">Skipped / Errors</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Mode</th>
+            <th>Outcome</th>
+            <th>Action / Reason</th>
+            <th>Count</th>
+            <th>Snippet</th>
+          </tr>
+        </thead>
+        <tbody id="logs-tbody">
+          <tr><td colspan="6">No audit entries yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../shared/labels.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

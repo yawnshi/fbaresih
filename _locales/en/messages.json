@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "FBaresih — Post Cleaner for Facebook",
+    "description": "Extension display name"
+  },
+  "extDescription": {
+    "message": "Bulk-clean or sweep posts from your Facebook profile with Dry Run previews, Keep Post exclusions, and comment protection.",
+    "description": "Extension short description (max 132 chars)"
+  },
+  "actionTitle": {
+    "message": "FBaresih — Post Cleaner for Facebook",
+    "description": "Toolbar button tooltip title"
+  }
+}
